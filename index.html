@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validação de Carteirinha — UFRJ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      width: 100%;
+      max-width: 380px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #041E42;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ufrj-logo {
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #041E42;
+      flex-shrink: 0;
+    }
+
+    .header-text .inst {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.3px;
+      line-height: 1.3;
+    }
+
+    .header-text .sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 3px;
+    }
+
+    .body {
+      padding: 1.5rem;
+    }
+
+    .badge-validated {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #e6f4ea;
+      border: 1px solid #a8d5b5;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a7a3c;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1a7a3c;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 600;
+      color: #1e40af;
+      margin: 1.4rem auto 1rem;
+      border: 3px solid #041E42;
+    }
+
+    .name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #111;
+      text-align: center;
+    }
+
+    .course {
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 1.25rem 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .info-item label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #999;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .info-item span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .card-footer {
+      background: #f8f9fa;
+      border-top: 1px solid #efefef;
+      padding: 0.875rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-label {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .footer-system {
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-top: 1px;
+    }
+
+    .check-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1a7a3c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .timestamp {
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="ufrj-logo">UFRJ</div>
+      <div class="header-text">
+        <div class="inst">Universidade Federal</div>
+        <div class="inst">do Rio de Janeiro</div>
+        <div class="sub">Carteira de Identidade Estudantil</div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="badge-validated">
+        <div class="dot"></div>
+        Carteirinha validada
+      </div>
+
+      <div class="avatar">LCB</div>
+      <div class="name">Letícia Carvalho Baldner</div>
+      <div class="course">Publicidade e Propaganda</div>
+
+      <hr class="divider">
+
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Matrícula</label>
+          <span>122038127</span>
+        </div>
+        <div class="info-item">
+          <label>Tipo</label>
+          <span>Graduação</span>
+        </div>
+        <div class="info-item">
+          <label>Instituição</label>
+          <span>UFRJ</span>
+        </div>
+        <div class="info-item">
+          <label>Validade</label>
+          <span>31/12/2028</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div>
+        <div class="footer-label">Documento verificado por</div>
+        <div class="footer-system">Sistema DAE/UFRJ</div>
+      </div>
+      <div class="check-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="timestamp" id="ts"></div>
+
+  <script>
+    const now = new Date();
+    const fmt = now.toLocaleString('pt-BR', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+    document.getElementById('ts').textContent = 'Verificado em ' + fmt;
+  </script>
+
+</body>
+</html>
